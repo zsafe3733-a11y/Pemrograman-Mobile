@@ -128,6 +128,33 @@ juga diperhitungkan saat aplikasi memeriksa bentrok ruang.
 - Android Studio dan emulator, atau perangkat Android dengan USB debugging,
   untuk menjalankan versi Android.
 
+## Clone proyek dari GitHub
+
+Repository: [zsafe3733-a11y/Pemrograman-Mobile](https://github.com/zsafe3733-a11y/Pemrograman-Mobile).
+
+Pastikan Git dan Flutter sudah terpasang, lalu buka PowerShell. Jalankan
+perintah berikut dari folder tujuan yang belum memiliki folder
+`Pemrograman-Mobile`:
+
+```powershell
+Set-Location "$HOME\Documents"
+git clone https://github.com/zsafe3733-a11y/Pemrograman-Mobile.git
+Set-Location .\Pemrograman-Mobile
+flutter pub get
+flutter run -d chrome
+```
+
+Jangan menjalankan `git init` untuk proses clone, dan jangan meng-clone ke dalam
+folder proyek lain. Jika repository bersifat privat, pastikan akun GitHub Anda
+memiliki akses dan selesaikan autentikasi GitHub yang diminta. Untuk mengambil
+pembaruan terbaru kemudian, jalankan `git pull` dari dalam folder hasil clone.
+
+Jika `git` atau `flutter` tidak dikenali, pasang Git atau Flutter SDK, tambahkan
+ke `PATH` sesuai petunjuk pemasangan resminya, lalu tutup dan buka kembali
+PowerShell. Pastikan versi Dart memenuhi batas versi pada bagian Persyaratan.
+Perintah di atas menjalankan mode demo; untuk memakai backend, lanjutkan dengan
+bagian **Menjalankan dengan backend Laravel**.
+
 ## Menjalankan mode demo
 
 Mode demo menggunakan data lokal aplikasi dan tidak memerlukan backend Laravel.
@@ -259,41 +286,63 @@ Jalankan tes backend dari direktori `backend`:
 php artisan test
 ```
 
-## Proses pengembangan dengan AI dan VS Code
+## Dokumentasi tampilan
 
-Analisis kebutuhan dan penyusunan prompt aplikasi menggunakan **Google AI
-Studio**. Hasilnya kemudian ditinjau, disesuaikan, dan dianalisis kembali di
-**VS Code** sebelum perubahan kode dipublikasikan ke **GitHub**. Google AI
-Studio bukan dependensi yang diperlukan untuk menjalankan aplikasi.
+Tangkapan layar halaman login dan seluruh tampilan utama mahasiswa serta admin
+tersedia di [dokumentasi tampilan aplikasi](./doc/README.md). Gambar
+didokumentasikan dalam mode demo/mock dan mencakup halaman Jadwal Pengganti,
+daftar ruang yang tersedia, Jadwal Prodi, profil, tabel ruangan, dan pengelolaan
+pengguna.
 
-## Mengunggah proyek ke GitHub
+## Dasar tugas dan proses pengembangan
 
-Pastikan Git terpasang, lalu buat repository kosong di GitHub tanpa README atau
-`.gitignore` tambahan. Buka terminal di direktori utama proyek (folder yang
-berisi `README.md` dan `pubspec.yaml`), kemudian:
+Aplikasi ini dikembangkan untuk memenuhi tugas pembuatan aplikasi dengan
+memanfaatkan **Google AI Studio**. Proses perumusan kebutuhan diawali dengan
+prompt Master yang disusun menggunakan **Gemini**, kemudian prompt tersebut
+dianalisis dan disempurnakan kembali di **Google AI Studio**. Rancangan dan
+hasil penyempurnaan selanjutnya ditinjau serta diterapkan di **VS Code** sebelum
+proyek dipublikasikan melalui **GitHub**.
 
-```powershell
-git init
-git branch -M main
-git add .
-git status
-```
+### Prompt Master awal dari Gemini
 
-Periksa daftar file sebelum commit. Jangan unggah `.env`, database SQLite lokal,
-foto profil pengguna, token, atau kredensial. File `.env`, SQLite, dan foto
-profil lokal sudah dikecualikan melalui `.gitignore`.
+Inti instruksi awal yang disusun menggunakan Gemini:
 
-Setelah memastikan daftar file aman:
+> **MASTER PROMPT: APLIKASI PENGELOLAAN RUANGAN KAMPUS PENDIDIKAN -
+> UNIVERSITAS HARKAT NEGERI.** Bertindaklah sebagai *Senior Full-Stack &
+> Mobile Developer* (Flutter dan Laravel REST API). Rancang arsitektur sistem,
+> skema basis data, backend REST API, dan aplikasi mobile Flutter yang lengkap
+> untuk pengelolaan ruangan Kampus Pendidikan Universitas Harkat Negeri.
 
-```powershell
-git commit -m "Initial commit"
-git remote add origin https://github.com/USERNAME/NAMA_REPOSITORY.git
-git push -u origin main
-```
+Cakupan prompt utamanya meliputi:
 
-Ganti `USERNAME` dan `NAMA_REPOSITORY` dengan akun dan nama repository GitHub
-Anda. Jika remote `origin` sudah ada, periksa dengan `git remote -v` dan jangan
-menambahkannya kembali.
+- spesifikasi versi Flutter, Dart, Java, Gradle, Android SDK, dan platform
+  target;
+- identitas visual kampus, tema aplikasi, icon, serta rancangan splash screen;
+- autentikasi dan pemisahan hak akses admin dan pengguna;
+- pengelolaan data pengguna dan ruangan, termasuk aturan penggunaan ruangan;
+- rancangan UI/UX berbasis Material dan card;
+- skema basis data, migrasi dan seeder Laravel, endpoint REST API, konfigurasi
+  Flutter, serta struktur kode aplikasi.
+
+### Penyempurnaan prompt di Google AI Studio
+
+Prompt Gemini kemudian diberikan kepada Google AI Studio untuk ditelaah dari
+sisi kelengkapan, konsistensi, dan kelayakan teknis. Hasil penyempurnaannya
+memperjelas, antara lain, versi teknologi yang dituju (Flutter 3.47.7, Dart
+3.13.5, dan Java 25.0.1), pemisahan versi Java untuk menjalankan Gradle dan
+target bytecode Android, penanganan aset logo yang belum tersedia, autentikasi
+Laravel Sanctum, serta penggunaan transaksi dan penguncian data untuk
+menghindari pemesanan ruangan secara bersamaan. Hasil tersebut juga
+memperinci susunan deliverable backend dan aplikasi Flutter.
+
+Prompt dan hasil analisis AI digunakan sebagai bahan perencanaan, bukan sebagai
+jaminan bahwa seluruh usulan awal diterapkan tanpa perubahan. Kebutuhan aplikasi
+kemudian disesuaikan dan dikembangkan lebih lanjut, termasuk alur Jadwal
+Pengganti dengan pemilihan tanggal dan rentang waktu, pemeriksaan jadwal
+bentrok, serta verifikasi penggunaan ruangan. Google AI Studio dan Gemini
+merupakan alat bantu dalam proses pengembangan, bukan dependensi yang
+diperlukan untuk menjalankan aplikasi.
+
 
 ## Logo dan icon aplikasi
 
